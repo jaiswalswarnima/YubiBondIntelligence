@@ -1,0 +1,13 @@
+# Core data analysis
+numpy
+pandas
+
+# Machine learning
+scikit-learn
+
+# Visualisation
+matplotlib
+plotly
+
+# Interactive dashboard
+streamlit
