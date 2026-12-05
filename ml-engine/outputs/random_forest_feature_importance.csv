@@ -1,0 +1,16 @@
+Feature,Importance
+"Government bond yield, 10 years to maturity",0.17055854681023772
+yield_lag_3,0.11951202623861808
+"Government bond yield, 9 years to maturity",0.1084002460137722
+"Government bond yield, 8 years to maturity",0.10828440197122229
+rolling_mean_3,0.0979641457433805
+"Government bond yield, 7 years to maturity",0.0899491416680674
+yield_lag_2,0.08764501212939696
+"Government bond yield, 5 years to maturity",0.07613319540844217
+"Government bond yield, 6 years to maturity",0.0633630849072925
+yield_lag_1,0.04972638236103257
+"Government bond yield, 4 years to maturity",0.01611298011590801
+"Government bond yield, 2 years to maturity",0.004933480871314853
+"Government bond yield, 3 years to maturity",0.004287855156207647
+rolling_std_3,0.0018255814685627894
+"Government bond yield, 1 year to maturity",0.001303919136544382

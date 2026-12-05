@@ -1,0 +1,2 @@
+model,MAE,RMSE,R2,training_samples,testing_samples
+Linear Regression V2,0.10953108491650304,0.14417399795214406,0.8733317561619722,276,70
