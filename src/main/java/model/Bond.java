@@ -1,3 +1,4 @@
+
 package model;
 
 import java.math.BigDecimal;
@@ -30,8 +31,10 @@ public class Bond {
         }
 
         if (couponRate == null ||
-                couponRate.compareTo(BigDecimal.ZERO) < 0) {
-            throw new IllegalArgumentException("Invalid coupon rate");
+                couponRate.compareTo(BigDecimal.ZERO) < 0 ||
+                couponRate.compareTo(BigDecimal.ONE) > 0) {
+            throw new IllegalArgumentException(
+                    "Coupon rate must be between 0 and 1");
         }
 
         if (issueDate == null || maturityDate == null ||
@@ -44,7 +47,7 @@ public class Bond {
             throw new IllegalArgumentException("Invalid payment frequency");
         }
 
-        this.bondId = bondId;
+        this.bondId = bondId.trim();
         this.faceValue = faceValue;
         this.couponRate = couponRate;
         this.issueDate = issueDate;

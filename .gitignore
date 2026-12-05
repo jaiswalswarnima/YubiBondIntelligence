@@ -28,3 +28,6 @@ Thumbs.db
 
 # Temporary files
 *.tmp
+
+# Maven build output
+target/

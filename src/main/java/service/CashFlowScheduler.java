@@ -1,3 +1,4 @@
+
 package service;
 
 import java.math.BigDecimal;
@@ -17,6 +18,10 @@ public class CashFlowScheduler {
 
     public List<CashFlow> generateCashFlows(Bond bond) {
 
+        if (bond == null) {
+            throw new IllegalArgumentException("Bond cannot be null");
+        }
+
         List<CashFlow> cashFlows = new ArrayList<>();
 
         int paymentsPerYear = bond.getPaymentsPerYear();
@@ -29,12 +34,16 @@ public class CashFlowScheduler {
                 .multiply(couponRate, MC)
                 .divide(BigDecimal.valueOf(paymentsPerYear), MC);
 
-        LocalDate paymentDate = bond.getIssueDate();
+        LocalDate issueDate = bond.getIssueDate();
         LocalDate maturityDate = bond.getMaturityDate();
 
-        while (paymentDate.isBefore(maturityDate)) {
+        long period = 1;
 
-            paymentDate = paymentDate.plusMonths(monthsBetweenPayments);
+        while (true) {
+
+            LocalDate paymentDate = issueDate.plusMonths(
+                    period * monthsBetweenPayments
+            );
 
             if (paymentDate.isAfter(maturityDate)) {
                 throw new IllegalArgumentException(
@@ -48,13 +57,17 @@ public class CashFlowScheduler {
                 principalAmount = faceValue;
             }
 
-            CashFlow flow = new CashFlow(
+            cashFlows.add(new CashFlow(
                     paymentDate,
                     couponAmount,
                     principalAmount
-            );
+            ));
 
-            cashFlows.add(flow);
+            if (paymentDate.equals(maturityDate)) {
+                break;
+            }
+
+            period++;
         }
 
         return Collections.unmodifiableList(cashFlows);
